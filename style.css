@@ -1,0 +1,1632 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --nav-bg: #000000;
+  --text-color: #f2f2f2;
+  --text-color-2: #fff;
+  --banner-btn-bg: #080806;
+  --banner-btn-text-color: #ddca67;
+}
+
+@font-face {
+  font-family: "Arlita";
+  src: url(fonts/arlita/Arlita.otf) format(opentype);
+}
+
+@font-face {
+  font-family: "Clash Display";
+  src: url(fonts/clash-display-font/ClashDisplay-Regular.otf) format(opentype);
+}
+
+@font-face {
+  font-family: "Clash Grotesk";
+  src: url(fonts/ClashGrotesk_Complete/ClashGrotesk_Complete/Fonts/OTF/ClashGrotesk-Regular.otf)
+    format(opentype);
+}
+
+body {
+  font-family: "Arlita";
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.55;
+  background: var(--nav-bg);
+  overflow-x: hidden;
+  width: 100%;
+}
+
+ul li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+ul {
+  padding-left: 0 !important;
+}
+h1 {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  line-height: 1.1;
+}
+h2 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.2;
+}
+h3 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+p,
+.service_description p {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  max-width: 100%;
+}
+.l_container {
+  max-width: 1550px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.l_row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -15px;
+}
+
+.l_col33 {
+  max-width: 33.33%;
+  flex: 0 0 33.33%;
+  padding: 0 15px;
+}
+
+.cmn_btn {
+  background-color: #000;
+  color: #fff;
+  padding: 12px 30px;
+  border-radius: 50px;
+  border: 2px solid transparent;
+  background-image:
+    linear-gradient(#000, #000),
+    linear-gradient(145deg, #ddca67 0%, #050505 36%, #060606 56%, #ddca67 100%);
+
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  transition: 0.5s ease-in-out;
+}
+
+.cmn_btn:hover {
+  filter: brightness(1.2);
+
+  box-shadow: 0 0 12px rgba(221, 202, 103, 0.2);
+
+  transform: translateY(-1px);
+  color: var(--banner-btn-text-color);
+}
+
+/* ======================= */
+/* Hedaer Section Starts Here  */
+/* ====================== */
+.header {
+  width: 100%;
+  background: var(--nav-bg);
+}
+
+.navbar-brand {
+  max-width: 110px;
+}
+
+.navbar-nav li a {
+  font-family: "Clash Display";
+  font-size: 20px;
+  margin: 0 30px;
+}
+
+.search,
+.user {
+  margin: 0 25px;
+}
+
+.search i,
+.user i {
+  color: #fff;
+}
+
+.offcanvas-title {
+  font-family: "Arlita" !important;
+}
+
+.offcanvas .nav-link {
+  color: #fff !important;
+  margin: 10px 0 !important;
+  font-size: 1.2rem;
+}
+
+.navbar-toggler {
+  padding: 0;
+  border: none;
+}
+
+.navbar-nav .nav-link {
+  color: #fff !important;
+  font-family: "Clash Display";
+  font-size: 18px;
+  margin: 0 15px;
+}
+
+.navbar.sticky {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: var(--nav-bg);
+  animation: slideDown 0.5s ease-in-out;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+.nav-item a:hover {
+  color: var(--banner-btn-text-color) !important;
+  transition: 0.5s ease-in-out;
+}
+
+.navbar-nav .nav-item {
+  position: relative;
+}
+
+.navbar-nav .nav-link {
+  position: relative;
+  display: inline-block;
+  padding: 3px 9px;
+  transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link::before,
+.navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-color: var(--banner-btn-text-color);
+  border-style: solid;
+  opacity: 0;
+  transition: all 0.3s ease-in-out;
+}
+
+.navbar-nav .nav-link::before {
+  top: -5px;
+  left: -5px;
+  border-width: 2px 0 0 2px;
+  transform: translate(10px, 10px);
+}
+
+.navbar-nav .nav-link::after {
+  bottom: -5px;
+  right: -5px;
+  border-width: 0 2px 2px 0;
+  transform: translate(-10px, -10px);
+}
+
+.navbar-nav .nav-link:hover::before,
+.navbar-nav .nav-link:hover::after {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.navbar-nav .nav-link:hover {
+  color: var(--banner-btn-text-color) !important;
+}
+
+/* =============================== */
+/* Banner Section Starts Here  */
+/* =============================== */
+.banner {
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.9) 0%,
+      rgba(0, 0, 0, 0.2) 50%,
+      rgba(0, 0, 0, 0.2) 70%,
+      rgba(0, 0, 0, 1) 100%
+    ),
+    url("images/banner_bg.png");
+
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  padding-top: 200px;
+  padding-bottom: 400px;
+}
+
+.banner_title h1 {
+  font-family: "Arlita";
+  font-size: 70px;
+  color: var(--text-color);
+  max-width: 824px;
+  text-transform: capitalize;
+  margin-bottom: 30px;
+}
+
+.banner_description {
+  font-family: "Clash Grotesk";
+  max-width: 660px;
+  font-size: clamp(18px, 1.5vw, 22px);
+  letter-spacing: 0.02;
+  color: var(--text-color-2);
+  margin-bottom: 60px;
+}
+
+.banner_btn .cmn_btn {
+  padding: 20px 30px;
+  border: 2px solid var(--text-color-2);
+  color: var(--banner-btn-text-color);
+  font-family: "Arlita";
+  font-size: 24px;
+}
+
+.banner_btn .cmn_btn:hover {
+  color: var(--banner-btn-bg);
+  background: var(--banner-btn-text-color);
+}
+
+/* ====================== */
+/* About Section  */
+/* ===================== */
+.about {
+  background: var(--nav-bg);
+  margin-top: -1px;
+  padding-top: 60px;
+}
+
+.dreamer_btn {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.dreamer_btn .cmn_btn {
+  text-align: center;
+  padding: 19px 58px;
+  border-radius: 16px;
+}
+
+.dreamer_btn .cmn_btn:hover {
+  color: #f9f0b1;
+  transform: translateY(-2px);
+}
+
+.about_header {
+  max-width: 765px;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.about_header h2 {
+  font-family: "Arlita ";
+  color: var(--text-color-2);
+  font-size: clamp(32px, 5vw, 50px);
+  text-transform: capitalize;
+}
+
+.about_header h2 span {
+  color: var(--banner-btn-text-color);
+}
+
+.about_intro_vdo {
+  margin-top: 120px !important;
+  margin: 0 20px;
+}
+.about_intro {
+  position: relative;
+  display: block;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  border: 1px solid var(--banner-btn-text-color);
+  border-radius: 30px;
+}
+.about_intro figure{
+  max-width: 1150px;
+  display: block;
+}
+.about_intro img {
+  width: 100%;
+  display: block;
+}
+
+.video_btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  pointer-events: auto;
+}
+
+.video_btn a i {
+  font-size: 30px;
+  width: 90px;
+  height: 90px;
+  color: var(--text-color);
+  border: 1px solid var(--text-color);
+  backdrop-filter: var(--text-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.video_btn a i:hover {
+  color: var(--nav-bg);
+  background-color: var(--banner-btn-text-color);
+  transition: 0.5s ease-in-out;
+}
+
+/* ========================= */
+/* Aircraft Fleet Section */
+/* ========================== */
+.aircraft {
+  background: var(--nav-bg);
+  padding: 133px 0;
+  color: var(--text-color);
+}
+
+.fleet_divider_wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 44px;
+  position: relative;
+  width: 100%;
+}
+
+.fleet_divider_wrapper::before,
+.fleet_divider_wrapper::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    #9c8e4b,
+    #f9f0b1,
+    #9c8e4b,
+    transparent
+  );
+}
+
+.fleet_divider_wrapper::before {
+  margin-right: 20px;
+}
+
+.fleet_divider_wrapper::after {
+  margin-left: 20px;
+}
+
+.fleet_divider_wrapper .cmn_btn {
+  font-family: "Clash Grotesk";
+  border: 1px solid var(--banner-btn-text-color);
+  border-radius: 16px;
+  padding: 19px 60px;
+  font-size: 20px;
+  color: var(--text-color);
+  background: var(--nav-bg);
+}
+
+.fleet_header h2 {
+  font-family: "Arlita";
+  font-size: 60px;
+  margin-bottom: 25px;
+  text-transform: capitalize;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.fleet_header p {
+  margin-top: 30px !important;
+}
+
+.fleet_header h2 span {
+  color: var(--banner-btn-text-color);
+}
+
+.fleet_header p {
+  font-family: "Clash Grotesk";
+  font-size: 22px;
+  max-width: 460px;
+  margin: 0 auto;
+  color: var(--text-color);
+  line-height: 1.5;
+}
+
+.flight-card {
+  background-color: #000;
+  border-radius: 30px;
+  overflow: visible;
+  /* border: 1px solid #333; */
+  text-align: center;
+  transition: transform 0.3s ease;
+  max-width: 450px;
+}
+
+.flight-card:hover {
+  transform: translateY(-10px);
+}
+
+.image-section {
+  width: 100%;
+  margin-bottom: 0 !important;
+  border-radius: 30px;
+  max-width: 450px;
+  overflow: hidden;
+}
+
+.image-section img {
+  width: 100%;
+  min-height: 470px;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.flight-card:hover .image-section img {
+  transform: scale(1.05);
+}
+
+.content-section {
+  background: url(images/fleet_banner.png);
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 30px;
+  /* border: 1px solid var(--banner-btn-text-color); */
+  /* border-radius: 30px; */
+  position: relative;
+  z-index: 2;
+  margin-top: -60px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  /* box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); */
+}
+
+.title {
+  color: var(--text-color-2);
+  font-family: "Arlita";
+  font-size: 30px;
+  margin-top: 20px;
+  font-weight: 400;
+}
+
+.capacity {
+  font-family: "Clash Grotesk";
+  color: var(--text-color-2);
+  font-size: 22px;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+}
+
+.book_btn {
+  position: relative;
+  bottom: -10%;
+}
+
+.book-btn:hover {
+  background-color: #c5a059;
+  color: #000;
+}
+
+.book-btn span {
+  margin-left: 10px;
+}
+
+.icon {
+  margin-left: 10px;
+  font-size: 16px;
+}
+
+.explore_btn {
+  text-align: center;
+  margin-top: 80px;
+}
+
+.explore_btn .cmn_btn {
+  color: var(--text-color-2);
+  font-size: px;
+}
+
+.explore_btn .cmn_btn span {
+  color: var(--banner-btn-text-color);
+}
+
+.explore_btn .cmn_btn:hover {
+  color: var(--banner-btn-text-color);
+}
+
+.explore_btn .cmn_btn:hover span i {
+  color: var(--text-color);
+}
+
+/* ========================= */
+/* Service Section Starts here  */
+/* ============================ */
+.service {
+  background: var(--nav-bg);
+  padding-bottom: 125px;
+}
+
+.service .fleet_header h2 {
+  font-size: clamp(36px, 8vw, 60px);
+  color: var(--text-color-2);
+}
+
+.service .fleet_header p {
+  max-width: 635px;
+  margin-bottom: 94px;
+}
+
+.service .cmn_btn {
+  padding: 11px 40px;
+  border-radius: 10px;
+}
+
+.service_btn {
+  margin-bottom: 45px;
+}
+
+.custom-card {
+  background-color: var(--nav-bg);
+  border-color: #27220d !important;
+  margin-bottom: 40px;
+}
+
+.glow-accent {
+  width: 100px;
+  height: 3px;
+  background-color: #f1e28c;
+  box-shadow: 0 0 30px 5px rgba(235, 221, 139, 0.7);
+}
+
+.service_image  {
+  max-width: 670px;
+  object-fit: cover;
+}
+
+.service_heading h2 {
+  font-size: clamp(32px, 4vw, 50px);
+}
+
+.service_heading h2 span {
+  color: var(--banner-btn-text-color);
+}
+
+.service_description p {
+  font-family: "Clash Grotesk";
+  font-size: clamp(20px, 1.2vw, 25px);
+  font-weight: 400;
+  margin-bottom: 70px;
+}
+
+.explore_button {
+  background-color: #000;
+  color: #fff;
+  padding: 12px 30px;
+  border-radius: 50px;
+
+  border: 2px solid transparent;
+  background-image:
+    linear-gradient(#000, #000),
+    linear-gradient(165deg, #ddca67 0%, #050505 36%, #060606 56%, #ddca67 100%);
+
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.explore_button:hover {
+  filter: brightness(1.2);
+  background-image:
+    linear-gradient(#000, #000),
+    linear-gradient(-45deg, #ddca67 100%, #050505 56%, #060606 36%, #ddca67 0%);
+
+  transform: translateY(-1px);
+  color: var(--banner-btn-text-color);
+  transition: 0.5s ease-in-out;
+}
+
+/* =========================== = */
+/*        Special Offer          */
+/* ============================ */
+.special_offer {
+  background: var(--nav-bg);
+  padding-bottom: 117px;
+}
+
+.Special_offer_header h2 {
+  color: var(--text-color-2);
+  font-family: "Arlita";
+  font-size: clamp(36px, 8vw, 60px);
+  max-width: 900px;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.Special_offer_header h2 span {
+  color: var(--banner-btn-text-color);
+}
+
+.table-container {
+  margin: auto;
+}
+.table-responsive {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.custom-table thead th {
+  border: none;
+  color: #ffffff;
+  font-weight: 500;
+  padding-bottom: 20px;
+  white-space: nowrap;
+  background: var(--nav-bg);
+}
+
+.custom-table {
+  border-collapse: separate;
+  border-spacing: 0 15px;
+}
+
+.custom-table tbody tr {
+  background: var(--nav-bg) !important;
+  transition: all 0.3s ease;
+}
+
+.custom-table thead th span {
+  border-bottom: 1.5px solid #c1a269;
+  /* Gold underline */
+  padding-bottom: 4px;
+  display: inline-block;
+}
+
+.custom-table tbody td {
+  padding: 25px 20px;
+  vertical-align: middle;
+  border: 1px solid #dbc761;
+  border-style: solid none;
+  color: var(--text-color-2);
+  background: #000;
+}
+
+.custom-table tbody td:first-child {
+  border-left-style: solid;
+  border-top-left-radius: 50px;
+  border-bottom-left-radius: 50px;
+}
+
+.custom-table tbody td:last-child {
+  border-right-style: solid;
+  border-top-right-radius: 50px;
+  border-bottom-right-radius: 50px;
+}
+
+/* Gold Button Styling */
+.btn-book {
+  background-color: #000;
+  color: #fff;
+  padding: 12px 30px;
+  border-radius: 50px;
+
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#000, #000),
+    linear-gradient(165deg, #ddca67 0%, #050505 36%, #060606 56%, #ddca67 100%);
+
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.btn-book:hover {
+  background-color: #c1a269;
+  color: var(--banner-btn-text-color);
+}
+
+.btn-book i {
+  font-size: 12px;
+}
+
+.special_btn {
+  text-align: center;
+}
+
+/* ======================================= */
+/* Teams Sections strats here  */
+/* ======================================== */
+.team {
+  background: var(--nav-bg);
+}
+
+.team-card {
+  text-align: center;
+  position: relative;
+  padding-top: 20px;
+}
+
+.team_description {
+  text-align: center;
+  margin: 0 auto;
+  max-width: 630px;
+}
+
+.team_description h2 {
+  font-family: "Arlita";
+  font-size: clamp(32px, 7vw, 60px);
+  font-family: 400;
+  color: var(--text-color-2);
+}
+
+.team_description h2 span {
+  color: var(--banner-btn-text-color);
+}
+
+.member-img-wrapper {
+  position: relative;
+  width: 100%;
+  padding: 0 20px;
+  z-index: 2;
+}
+
+.member-img-wrapper {
+  position: relative;
+  width: 100%;
+  padding: 0 20px;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 350px;
+}
+.member-img-wrapper figure{
+  max-width: 280px;
+}
+.member-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+}
+
+.member-info {
+  background: #050505;
+  border: 1.5px solid #63582a;
+  border-radius: 40px;
+  padding: 80px 20px 30px;
+  margin-top: -80px;
+  position: relative;
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+.team-card:hover .member-info {
+  border-color: var(--banner-btn-text-color);
+  box-shadow: 0 0 15px rgba(221, 202, 103, 0.1);
+}
+
+.member-info h3 {
+  font-family: "Arlita";
+  color: #fff;
+  font-size: 26px;
+  margin-bottom: 5px;
+}
+
+.member-info p {
+  font-family: "Clash Grotesk";
+  color: #ccc;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.gold-divider::before,
+.gold-divider::after {
+  content: "";
+  height: 1px;
+  width: 60px;
+  background: linear-gradient(to var(--direction, right), transparent, #ddca67);
+}
+
+.gold-divider::after {
+  --direction: left;
+}
+
+.gold-divider i {
+  font-size: 14px;
+}
+
+.team-card:nth-child(4) .member-img-wrapper img {
+  min-height: 40px;
+}
+
+.team_btn {
+  text-align: center;
+  margin-top: 60px;
+}
+
+/* ===================================== */
+/* Review Section Styles */
+/* ===================================== */
+.review {
+  background: var(--nav-bg);
+  padding: 100px 0;
+  overflow: hidden;
+}
+
+.review .l_container {
+  padding: 0 60px;
+}
+
+.review_container {
+  padding: 120px 50px 20px;
+  border: 2px solid var(--banner-btn-text-color);
+  position: relative;
+  border-radius: 40px;
+}
+
+.predes_btn {
+  position: relative;
+  margin: 0 auto;
+  text-align: center;
+  z-index: 999;
+  top: 15px;
+}
+
+.predes_btn .cmn_btn {
+  font-family: "Clash Grotesk";
+  font-size: 25px;
+  border-radius: 16px;
+  padding: 19px 58px;
+}
+
+.Testimonial_header {
+  font-family: "Arlita";
+  font-size: 60px;
+}
+.text-gold {
+  color: var(--banner-btn-text-color);
+}
+
+.review_image_wrapper {
+  max-width: 678px;
+  display: block;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.review_image_wrapper img {
+  border-radius: 20px;
+}
+
+.testimonial_badge .badge {
+  font-family: "Clash Display";
+  font-weight: 300;
+  color: #ccc;
+  letter-spacing: 1px;
+}
+
+.review_card_horizontal {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid #333;
+  border-radius: 20px;
+  transition: 0.3s;
+  max-width: 630px;
+}
+
+.review_card_horizontal:hover {
+  border-color: var(--banner-btn-text-color);
+}
+
+.review_card_horizontal .user_img img {
+  max-width: 99px;
+  width: 100%;
+}
+
+.text-gold {
+  color: #ddca67;
+  filter: drop-shadow(0 0 5px rgba(221, 202, 103, 0.5));
+}
+
+/* Large Grid Cards (Bottom) */
+.review_card_large {
+  background: #080808;
+  border: 1.5px solid #1a1a1a;
+  border-radius: 30px;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  max-width: 645px;
+}
+
+.gold_line {
+  width: 50px;
+  height: 4px;
+  background: var(--banner-btn-text-color);
+  border-radius: 10px;
+  box-shadow: 0 0 10px var(--banner-btn-text-color);
+}
+
+.review_card_large p {
+  font-family: "Clash Grotesk";
+  line-height: 1.8;
+  font-size: 18px;
+}
+
+.review_card_large:hover {
+  border-color: #333;
+}
+
+.user_text h5 {
+  font-family: "Clash Grotesk";
+  font-size: 20px;
+}
+
+.user_text p {
+  font-family: "Clash Grotesk";
+  color: #f6f5f1 !important;
+  font-size: 18px;
+}
+
+.review_user div {
+  font-family: "Clash Grotesk";
+  font-size: 18px;
+  color: var(--text-color-2);
+}
+
+.review_user span {
+  font-family: "Clash Grotesk";
+  color: var(--text-color-2);
+  font-size: 14px;
+}
+
+.review_description {
+  font-family: "Clash Grotesk";
+  color: var(--text-color-2);
+  font-size: 18px;
+}
+.read_more_btn {
+  margin-top: 70px;
+  text-align: center;
+}
+/* ============================= */
+/* Booking Section Strats here  */
+/* =============================== */
+.booking {
+  padding: 20px 0px 30px;
+}
+
+.gold-text {
+  color: var(--banner-btn-text-color);
+}
+.mosaic-item {
+  max-width: 680px;
+}
+.nothing_ventured .cmn_btn {
+  padding: 7px 40px;
+  border-radius: 10px;
+  font-size: 18px;
+}
+.year {
+  font-family: "Clash Grotesk";
+  font-size: 200px;
+  font-weight: 600;
+  color: var(--banner-btn-text-color);
+}
+.year_word {
+  font-family: "Arlita";
+  font-size: 60px;
+  font-weight: 600;
+  color: var(--banner-btn-text-color);
+}
+.booking_description {
+  max-width: 550px;
+}
+.booking_description p {
+  font-family: "Clash Grotesk";
+  font-size: 30px;
+  letter-spacing: 0.01;
+}
+/* --- Form Card --- */
+.booking-form-card {
+  background: #050505;
+  border: 1.5px solid #27220d;
+  border-radius: 40px;
+  box-shadow: 0 0 30px rgba(118, 103, 3, 0.5);
+  position: relative;
+}
+.booking_form_title {
+  max-width: 440px;
+  margin: 0 auto;
+}
+.booking_form_title h3 {
+  font-family: "Arlita";
+  font-size: 40px;
+  font-weight: 400;
+}
+.booking_form_title span {
+  color: var(--banner-btn-text-color);
+}
+.form_label {
+  font-family: "Clash Grotesk";
+  font-size: 20px;
+  color: var(--text-color-2);
+  margin-bottom: 18px;
+}
+
+.custom-input {
+  background: transparent !important;
+  border: 1px solid var(--banner-btn-text-color) !important;
+  border-radius: 16px !important;
+  color: var(--text-color-2) !important;
+  padding: 12px 20px !important;
+  transition: all 0.3s ease;
+}
+
+.custom-input:focus {
+  border-color: var(--banner-btn-text-color) !important;
+  box-shadow: 0 0 10px rgba(221, 202, 103, 0.2) !important;
+}
+
+input::placeholder {
+  font-family: "Clash Grotesk ";
+  color: var(--text-color-2) !important;
+}
+
+/* ================================ */
+/* Footer Section strats Here  */
+/* =============================== */
+.footer .brand_logo a img {
+  max-width: 111px;
+  display: block;
+  width: 100%;
+}
+.brand_logo {
+  max-width: 110px;
+  margin-bottom: 30px;
+}
+.footer_description {
+  font-family: "Clash Grotesk";
+  text-transform: capitalize;
+  font-size: clamp(17px, 1.2vw, 21px);
+  color: var(--text-color-2);
+  margin-bottom: 80px;
+}
+.mobileno a {
+  color: var(--text-color-2);
+}
+.mobileno a:hover {
+  color: var(--banner-btn-text-color);
+  transition: 0.5s ease-in-out;
+}
+.list_1 li a,
+.list_2 li a {
+  font-family: "Clash Grotesk";
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--text-color-2);
+}
+.list_1 li,
+.list_2 li {
+  margin-bottom: 25px;
+}
+.list_1 li a:hover,
+.list_2 li a:hover {
+  color: var(--banner-btn-text-color);
+  transition: 0.5s ease-in-out;
+}
+.footer_content_3 {
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.update {
+  font-family: "Clash Grotesk";
+  font-size: 20px;
+  color: var(--text-color-2);
+  margin-bottom: 25px;
+}
+.subscribe_form {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: #000;
+  border: 1px solid #d4c16a;
+  border-radius: 20px;
+  padding: 15px 10px;
+
+  max-width: 500px;
+  box-shadow:
+    0 0 0 1px #000,
+    0 0 0 2px #333;
+  position: relative;
+}
+
+.email_input {
+  /* flex-grow: 1; */
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 300;
+  outline: none;
+  letter-spacing: 0.5px;
+}
+
+.email_input::placeholder {
+  font-family: "Clash Grotesk";
+  color: #fff;
+  opacity: 1;
+}
+
+.subscribe_btn {
+  background-color: #d4c16a;
+  color: #000;
+  border: none;
+  border-radius: 16px;
+  padding: 9px 11px;
+  font-size: 20px;
+  font-family: "Clash Grotesk";
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  position: absolute;
+  right: 10px;
+  margin-left: 20px;
+}
+input[type="email"] {
+  margin-right: 40px;
+}
+
+.subscribe_btn:hover {
+  background-color: #e5d385;
+  transform: scale(1.02);
+}
+.socials {
+  margin-top: 100px;
+}
+.social_icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.social_icons li {
+  margin-left: 20px;
+  border: 2px solid var(--banner-btn-text-color);
+  width: 50px;
+  height: 50px;
+  padding: 10px;
+  border-radius: 100%;
+  text-align: center;
+}
+.social_icons li a {
+  color: var(--banner-btn-text-color);
+}
+.social_icons li a i {
+  font-size: 20px;
+}
+.social_icons li a:hover {
+  color: var(--text-color-2);
+  border-color: var(--text-color);
+  transition: 0.5s ease-in-out;
+}
+.cities {
+  margin-top: 40px;
+}
+.city {
+  display: flex;
+  justify-content: center;
+  margin-right: 20px;
+}
+.city li a {
+  font-family: "Clash Grotesk";
+  margin-left: 20px;
+  color: var(--text-color-2);
+}
+.city li a:last-child {
+  padding-right: 0;
+}
+.city li a:hover {
+  color: var(--banner-btn-text-color);
+  transition: 0.5s ease-in-out;
+}
+.city li:last-child a {
+  border-right: none;
+}
+.footer_content {
+  border-bottom: 2px solid var(--banner-btn-text-color);
+}
+.footer_lower_content {
+  padding: 35px 0 74px;
+  font-family: "Clash Grotesk";
+  font-size: 20px;
+  color: var(--text-color-2);
+}
+.footer_lower_content a {
+  color: var(--text-color-2);
+}
+.footer_lower_content a:hover {
+  color: var(--banner-btn-text-color);
+  transition: 0.5s ease-in-out;
+}
+/* ======================================================================================= */
+/* ========================= */
+/* Media Query Starts Here */
+/* ========================== */
+@media (max-width: 991px) {
+  .search,
+  .user {
+    margin: 0 10px;
+  }
+
+  .navbar-collapse {
+    flex-basis: 100%;
+    margin-top: 15px;
+  }
+
+  .navbar-brand img {
+    max-width: 80px;
+  }
+
+  .offcanvas {
+    width: 70% !important;
+  }
+  .banner {
+    min-height: 80vh;
+    text-align: center;
+    justify-content: center;
+    padding-top: 100px;
+    padding-bottom: 200px;
+    text-align: center;
+  }
+
+  .banner_title h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+  }
+  .banner_title h1,
+  .banner_description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .bannercontent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .banner {
+    padding: 60px 0;
+    text-align: center;
+    background:
+      linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+      url("images/banner_bg.png");
+    background-position: 70% center;
+  }
+
+  .banner_btn .cmn_btn {
+    padding: 15px 30px;
+    font-size: 16px;
+  }
+  .about_intro {
+    position: relative;
+    display: block;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 15px;
+    border: 1px solid var(--banner-btn-text-color);
+    border-radius: 30px;
+  }
+  .video_btn a i {
+    font-size: 20px;
+    width: 50px;
+    height: 50px;
+    color: var(--text-color);
+    border: 1px solid var(--text-color);
+    backdrop-filter: var(--text-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+  }
+  .fleet_header h2 {
+    font-size: 38px;
+  }
+
+  .fleet_header p {
+    font-size: 18px;
+    padding: 0 15px;
+  }
+
+  .fleet-card {
+    max-width: 100%;
+  }
+
+  .fleet-info-panel {
+    max-width: 450px;
+    padding: 20px 10px;
+    bottom: -80px;
+  }
+  .booking-mosaic {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .years-experience {
+    text-align: center;
+  }
+  .booking_description {
+    margin: 0 auto;
+    text-align: center;
+  }
+  .review_image_container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .predes_btn {
+    position: relative;
+    margin: 0 auto;
+    text-align: center;
+    z-index: 999;
+    top: 50px;
+  }
+  .jet-title {
+    font-size: 1.5rem;
+  }
+  .predes_btn {
+    margin-bottom: 30px;
+  }
+  .service_image img {
+    max-width: 100%;
+    height: auto;
+    margin-top: 20px;
+    max-width: 100%;
+  }
+  .custom-card .row {
+    flex-direction: column-reverse;
+  }
+
+  .booking-mosaic {
+    margin-bottom: 50px;
+  }
+  .display-1 {
+    font-size: 4rem;
+  }
+  .review_header h2 {
+    font-size: 35px;
+  }
+  .year {
+    font-size: 50px;
+  }
+.footer_content_3 {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+  }
+  .social_icons {
+    display: flex;
+    justify-content: center;
+    padding: 0;
+  }
+  .horizontal_reviews{
+    margin-bottom: 20px;
+  }
+  .review_card_horizontal {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 576px) {
+  .about_intro_vdo {
+    margin-top: 40px !important;
+  }
+  .aircraft {
+    padding-bottom: 40px;
+  }
+  .fleet_header h2 {
+    font-size: 28px;
+  }
+
+  .fleet_divider .line {
+    display: none;
+  }
+
+  .cmn_btn_small {
+    margin: 0 auto 30px auto;
+  }
+
+  .aircraft .col {
+    margin-bottom: 10px;
+  }
+  .custom-table,
+  .custom-table tbody,
+  .custom-table tr,
+  .custom-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .custom-table thead {
+    display: none;
+  }
+
+  .custom-table td {
+    text-align: right;
+    padding-left: 50%;
+    position: relative;
+    border-radius: 0 !important;
+    border: none;
+    border-bottom: 1px solid #333;
+  }
+
+  .custom-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 15px;
+    width: 45%;
+    text-align: left;
+    font-weight: bold;
+    color: var(--banner-btn-text-color);
+  }
+  .service .fleet_header p {
+    margin-bottom: 40px;
+  }
+  .explore_btn {
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .fleet_divider_wrapper::before,
+  .fleet_divider_wrapper::after {
+    display: none;
+  }
+
+  .fleet_header h2 {
+    font-size: 28px;
+  }
+  .about_intro {
+    margin: 0;
+  }
+  .jet-title {
+    font-size: 1.5rem;
+  }
+  .card-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .btn-book-now {
+    padding: 10px 25px;
+    font-size: 0.9rem;
+  }
+
+  .custom-table thead {
+    display: none;
+  }
+
+  .custom-table tbody td {
+    display: block;
+    text-align: right;
+    border: none !important;
+    padding: 10px 20px;
+  }
+
+  .custom-table tbody td::before {
+    content: attr(data-label);
+    float: left;
+    font-weight: bold;
+    color: #c1a269;
+  }
+
+  .custom-table tbody tr {
+    border-radius: 20px;
+    display: block;
+    margin-bottom: 20px;
+    padding: 10px 0;
+  }
+
+  .review .l_container {
+    padding: 0;
+  }
+
+  .review_container {
+    padding: 0;
+    border: none;
+  }
+  .horizontal_reviews{
+    margin-bottom: 20px;
+  }
+  .review_card_horizontal {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+  }
+  .review_card_large{
+    margin: 0 auto;
+  }
+  .fleet_divider_wrapper::before,
+  .fleet_divider_wrapper::after {
+    display: none;
+  }
+  .content-section {
+    margin-top: -30px;
+    padding: 20px 15px;
+  }
+  .cmn_btn {
+    padding: 10px 20px;
+    font-size: 16px !important;
+  }
+  .member-img-wrapper {
+    height: auto;
+  }
+  .footer_container_1 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+
+    margin-bottom: 20px;
+  }
+  .footer_content_3{
+    margin: 0 auto;
+  }
+  .brand_logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 0 auto;
+  }
+  .footer_container_2 {
+    text-align: center;
+  }
+  .year {
+    font-size: 40px;
+  }
+  .year span {
+    font-size: 20px;
+  }
+  .footer_lower_content {
+    text-align: center;
+  }
+}
